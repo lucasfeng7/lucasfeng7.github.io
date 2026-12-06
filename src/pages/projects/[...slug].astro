@@ -96,7 +96,8 @@ const mdxComponents = { Figure, FigureRow, SpecTable, VideoFigure };
                 <Image src={nextCard} alt="" widths={[320, 640]} sizes="200px" loading="lazy" style={next.data.cardPosition ? `object-position:${next.data.cardPosition}` : undefined} />
               </div>
               <div class="next__text">
-                <span class="next__title"><span class="next__key">Next project:</span> {next.data.title}</span>
+                <span class="next__key">Next project</span>
+                <span class="next__title">{next.data.title}</span>
                 <span class="next__tagline">{next.data.tagline}</span>
               </div>
             </a>
@@ -208,6 +209,7 @@ const mdxComponents = { Figure, FigureRow, SpecTable, VideoFigure };
   }
   .next__key {
     color: var(--muted);
+    font-size: var(--text-sm);
     font-weight: 500;
   }
   .next__title {

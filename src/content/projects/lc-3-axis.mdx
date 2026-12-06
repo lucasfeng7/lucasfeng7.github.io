@@ -2,22 +2,22 @@
 title: "Low-Cost 3-Axis Force Sensor"
 tagline: "A $120 three-axis force sensor built from four off-the-shelf load cells."
 headlineMetric:
-  value: "Within 1.0–2.5% of a commercial sensor"
+  value: "Within 1.0 to 2.5% of a commercial sensor"
   label: "measured side by side on a UR5e robot arm"
-role: "Independent project: design, firmware, calibration, testing"
+role: "Independent project. Design, firmware, calibration and testing"
 org: "JHU Neuroengineering & Biomedical Instrumentation Lab"
 dateRange: "May – Aug 2026"
 team:
   - "with A. Slepyan, K. Murthy, N. Thakor"
 tools:
   - "SolidWorks"
-  - "Teensy / C++"
+  - "Teensy and C++"
   - "Python"
   - "UR5e"
   - "FDM printing"
 status: "Poster at an IEEE/RSJ IROS 2026 workshop"
 heroImage: "p1/cad_hero.png"
-heroAlt: "Rendered assembly of the force sensor: two plates joined by four bar load cells, with converter boards around the perimeter."
+heroAlt: "Rendered assembly of the force sensor, with two plates joined by four bar load cells and converter boards around the edge."
 cardImage: "p1/on_robot.jpg"
 cardAlt: "The force sensor mounted on a UR5e robot arm, pressing a tip down onto a test surface."
 cardPosition: "50% 38%"
@@ -28,72 +28,73 @@ featured: true
 
 ## Overview
 
-The lab needed to measure contact forces during robotic manipulation, but commercial 3-axis
-force sensors cost thousands of dollars. I designed, built, and calibrated a replacement for
-about $120, then put it on a UR5e arm to prove it held up against a commercial sensor. I
-presented it as a poster at an IEEE/RSJ IROS 2026 workshop.
+Our lab needed a way to measure contact forces while a robot handles objects. Commercial
+3-axis sensors can do this, but they cost thousands of dollars, so I set out to build one for
+about $120. I designed it, wrote the firmware, calibrated it, and tested it on a UR5e arm next
+to a commercial sensor. I presented it as a poster at an IEEE/RSJ IROS 2026 workshop.
 
-## What I built
+## The design
 
-Most low-cost force sensors use a custom 3D-printed flexure that bends under load. That part
-ends up setting the sensor's accuracy, and printed plastic creeps and drifts. I used four
-commercial load cells *as the structure*, sandwiched between two printed plates. The load cells
-are already factory-characterized, so the only custom parts are the two plates and a swappable
-tip.
+Most cheap force sensors are built around a 3D-printed part that bends under load. The trouble
+is that printed plastic creeps and drifts, and that ends up limiting the whole sensor. I went a
+different way and let four commercial load cells carry the load directly, with a printed plate
+above and below them. The load cells are already characterized at the factory, so the only parts
+I had to make myself were the two plates and a tip that can be swapped out.
 
-<Figure src="p1/cad_exploded.png" panel wide alt="Exploded view of the sensor showing the top plate, four bar load cells, converter boards, and bottom plate." caption="Only the two plates and the tip are custom; everything else is off the shelf." />
+<Figure src="p1/cad_exploded.png" panel wide alt="Exploded view of the sensor showing the top plate, four bar load cells, converter boards and bottom plate." caption="Exploded view. Only the plates and the tip are custom parts." />
 
-A Teensy reads all four load cells, and C++ firmware I wrote turns the four readings into
-force along X, Y, and Z.
+A Teensy reads the four load cells, and the C++ firmware I wrote turns those four numbers into
+force in X, Y and Z.
 
-<Figure src="p1/internals.jpg" alt="The four load cells mounted between the printed plates, with the converter boards and multiplexer." caption="The four load cells carry the load. Each has its own converter board around the edge." />
+<Figure src="p1/internals.jpg" alt="The four load cells mounted between the printed plates, with the converter boards and multiplexer." caption="The assembled sensor with its four load cells and converter boards." />
 
-## Problems I solved
+## Getting it to work
 
-**Getting the load into the load cells cleanly.** My first prototypes showed creep and
-hysteresis: the reading drifted under a constant load and depended on whether the load was
-going up or down. Over three prototypes I reworked the load path so force goes cleanly
-through the load cells, which cut both effects.
+The first prototype drifted. If I left a weight on it the reading slowly crept, and it read
+differently depending on whether I was adding load or taking it off. It took three versions of
+the design to get force going cleanly through the load cells, and each one brought the creep and
+hysteresis down.
 
-**Measuring sideways force with sensors that only feel vertical force.** Each load cell
-only senses push and pull in one direction. A sideways force tilts the top plate, so one side
-compresses and the other unloads. I recover lateral force from that imbalance. The catch is that
-the calculation needs to know how far the contact point sits above the load cells, so the
-design is meant for tools with a fixed tip.
+Sideways force was the harder part. Each load cell only measures in one direction, so none of
+them feel a sideways push directly. When you push the tip sideways, the top plate tilts a little
+and one side of the sensor takes more load than the other. I use that difference to work out the
+sideways force. It only works if the contact point sits at a known height above the load cells,
+so the sensor is meant for tools with a fixed tip.
 
-**Making assembly errors not matter.** Hand-assembled parts are never perfectly aligned, and
-no two load cells have exactly the same sensitivity. Instead of chasing tighter tolerances, I
-fit one calibration that maps the four raw readings straight to force. That fit absorbs
-misalignment, gain differences, and even reversed wiring, which kept the mechanical design
-simple.
+I also didn't want the sensor to depend on perfect assembly. My parts were never perfectly
+aligned and no two load cells are exactly alike, so instead of chasing tighter tolerances I
+calibrated the sensor as one whole system. The calibration maps the four raw readings straight
+to force, which takes care of misalignment and small differences between load cells. It even
+handles a load cell wired backwards.
 
-**Calibrating without a trusted reference.** Calibrating against another sensor would bring in
-that sensor's errors. I used known dead weights instead. For the sideways axes, I clamped
-the sensor on its side at the edge of a bench and hung weights from the tip.
+For calibration I used known weights instead of another sensor, since another sensor would bring
+its own errors into mine. The vertical axis was easy. For the two sideways axes I clamped the
+sensor on its side at the edge of a bench and hung weights off the tip.
 
 <FigureRow panel={false} items={[
-  { src: "p1/cal_lateral.jpg", alt: "Sensor clamped horizontally at a bench edge with a mass hanging from the tip on a string.", label: "Sideways: mass hung from the tip" },
-  { src: "p1/cal_axial.jpg", alt: "A calibration mass resting on the sensor tip.", label: "Vertical: mass on the tip" }
-]} caption="Dead-weight calibration with known masses." />
+  { src: "p1/cal_lateral.jpg", alt: "Sensor clamped on its side at a bench edge with a weight hanging from the tip on a string.", label: "Sideways, with a weight hung from the tip" },
+  { src: "p1/cal_axial.jpg", alt: "A calibration weight resting on the sensor tip.", label: "Vertical, with a weight on the tip" }
+]} caption="Calibrating with known weights." />
 
-**Using it on a moving robot.** On the arm, the sensor's axes rotate with the wrist, and the
-weight of the tip shows up as a false force whenever the wrist turns. I calibrated the
-sensor's orientation relative to the robot and subtracted the tip's weight as the wrist rotated.
-Then I used it for hand-guiding: pushing on the sensor moves the arm.
+## On the robot
 
-<VideoFigure src="/media/lc3-handguiding.mp4" poster="/media/lc3-handguiding.poster.jpg" ratio="3 / 4" caption="Hand-guiding the UR5e: the measured force drives the arm's motion." />
+Putting it on the UR5e brought a new set of problems. The sensor turns with the robot's wrist,
+so its axes don't line up with the robot's, and the weight of the tip looks like a real force
+every time the wrist rotates. I worked out how the sensor was oriented on the robot and
+subtracted the tip's weight as the wrist moved. After that I used it for hand guiding, where
+you push on the sensor and the arm follows your hand.
 
-## Results
+<VideoFigure src="/media/lc3-handguiding.mp4" poster="/media/lc3-handguiding.poster.jpg" ratio="3 / 4" caption="Hand guiding the UR5e. The arm moves whichever way I push." />
 
-- **Bench accuracy:** within 1% of full range, with under 1% crosstalk between axes.
-- **Against a commercial sensor:** I stacked both sensors on the robot so they felt the same
-  force. Mine stayed within 1.0–2.5% of full scale on every axis, matching or beating
-  published low-cost designs.
-- **Cost:** about $120, against thousands for a commercial unit.
+## How it turned out
 
-<Figure src="p1/agreement.png" panel wide alt="Three scatter plots of sensor output against the commercial reference, each hugging the 1:1 line." caption="My sensor against the commercial reference. A perfect match would sit on the dashed line." />
+On the bench the sensor is accurate to within 1% of its full range, and a push along one axis
+shows up as less than 1% on the others. To check it against something real, I stacked it with a
+commercial sensor on the robot so both felt the same force. Mine stayed within 1.0 to 2.5% of
+full scale on every axis, which matches or beats the other low-cost designs I found in the
+literature.
 
-## What I'd improve
+<Figure src="p1/agreement.png" panel wide alt="Three scatter plots of my sensor's readings against the commercial sensor, each close to the diagonal line." caption="My sensor plotted against the commercial one. If they agreed perfectly, every point would sit on the dashed line." />
 
-A small amount of looseness in the assembly still shows up as a difference between loading and
-unloading. A stiffer mount with more preload would fix it, and more calibration data wouldn't.
+If I built it again I'd make the mount stiffer. There's still a little slack in the assembly, and
+it shows up as a small difference between loading and unloading.

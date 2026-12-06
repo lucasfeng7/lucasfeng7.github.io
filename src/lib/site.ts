@@ -3,10 +3,11 @@ export const site = {
   role: 'Mechanical Engineering, Johns Hopkins University',
   heroGreeting: "Hi, I'm Lucas.",
   heroBio:
-    "I'm a mechanical engineering student at Johns Hopkins. I build hardware for robotic hands: actuators, force and tactile sensors, and the calibration that makes their data trustworthy.",
+    "I'm a mechanical engineering student at Johns Hopkins. Right now I'm building a human-scale robotic hand in the SciPhy Lab. Before that I spent a summer designing low-cost force and tactile sensors for robots.",
   about: [
-    "I'm a mechanical engineering student at Johns Hopkins University. In the SciPhy Laboratory I lead hardware development for a human-scale, open-source robotic hand with quasi-direct-drive actuation, backdrivability, and force/torque sensing. Before that, I built force and tactile sensors in the Neuroengineering and Biomedical Instrumentation Laboratory and presented my force sensor at an IEEE/RSJ IROS 2026 workshop.",
-    'I build instrumented hardware end to end: CAD, nonlinear FEA, fabrication, test rigs, calibration, and the data analysis that proves it works.',
+    "At SciPhy I lead the hardware for an open-source robotic hand. The goal is to give robot-learning researchers a hand with commercial-level dexterity that doesn't cost a fortune. Day to day that means testing actuators on a dynamometer, designing fingers and gearboxes in SolidWorks, and printing prototypes until they work.",
+    "Last summer I was a research intern in the Neuroengineering and Biomedical Instrumentation Lab. I built a 3-axis force sensor that I later presented at an IROS 2026 workshop, designed the silicone bumps for a robotic tactile skin, and led five students through a gait-sensing insole project.",
+    "I like to see a project through from start to finish, from the first CAD model to machining, testing and calibration.",
   ],
   education: {
     school: 'Johns Hopkins University, Whiting School of Engineering',
@@ -23,7 +24,7 @@ export const site = {
     { group: 'Programming & electronics', items: ['Python', 'Embedded C++', 'Arduino / Teensy', 'I²C', 'UR5e robot control'] },
   ],
   tagline:
-    'Mechanical engineering student who builds instrumented hardware end to end: CAD, nonlinear FEA, fabrication, test rigs, calibration, and the data analysis that proves it works.',
+    "Mechanical engineering student at Johns Hopkins working on robotic hands and the sensors that go in them.",
   email: 'lfeng22@jh.edu',
   linkedin: 'https://www.linkedin.com/in/lucas-feng',
   github: 'https://github.com/lucasfeng7',

@@ -29,9 +29,6 @@ import { site } from '../lib/site';
           <Icon name="file" /> Résumé
         </a>
       </div>
-      <p class="hero__email">
-        Or email me at <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
-      </p>
     </div>
   </div>
 </section>
@@ -76,11 +73,6 @@ import { site } from '../lib/site';
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-  }
-  .hero__email {
-    margin-top: 1.25rem;
-    font-size: var(--text-sm);
-    color: var(--muted);
   }
 
   @keyframes settle {
