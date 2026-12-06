@@ -17,20 +17,17 @@ const projects = (await getCollection('projects')).sort(
   <section id="projects" class="section">
     <div class="wrap">
       <h2 class="section-title">Projects</h2>
-      <p class="section-intro">Research hardware I designed, built, and validated, each written up with its data.</p>
-
+      
       <div class="projects">
         {
           projects.map((p, i) => (
             <ProjectBlock
               href={`/projects/${p.id}`}
               title={p.data.title}
-              metric={p.data.headlineMetric.value}
-              tagline={p.data.tagline}
+              summary={p.data.tagline}
               image={p.data.cardImage ?? p.data.heroImage}
               imageAlt={p.data.cardAlt ?? p.data.heroAlt}
               imagePosition={p.data.cardPosition}
-              tags={p.data.tags}
               eager={i === 0}
             />
           ))
@@ -111,7 +108,7 @@ const projects = (await getCollection('projects')).sort(
     margin-top: clamp(1.75rem, 3vw, 2.25rem);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(3rem, 6vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+    gap: clamp(1.5rem, 3vw, 2rem);
   }
 
   .about {

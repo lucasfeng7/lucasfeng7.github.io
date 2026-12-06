@@ -1,98 +1,83 @@
 ---
-title: "Robotic Tactile Skin"
-tagline: "Choosing the silicone bump profile for a shear-sensing robotic tactile skin, by nonlinear contact FEA — a transduction-coupled design study the field didn't have."
+title: "Tactile Sensing Skin"
+tagline: "Silicone bumps that let a robotic skin feel both pressure and sideways shear."
 headlineMetric:
-  value: "98% of the shear signal at 68% of the deflection"
-  label: "the selected 'crown' profile versus the best-performing alternatives"
-role: "CAD, nonlinear contact FEA, design of experiments, mold design, silicone casting, hardware integration, grip-and-slip trials"
+  value: "32% less deflection, 98% of the shear signal"
+  label: "selected bump design versus the best-performing alternative"
+role: "Bump design, FEA, mold design, silicone casting, integration, robot trials"
 org: "JHU Neuroengineering & Biomedical Instrumentation Lab"
-dateRange: "2026"
+dateRange: "May – Aug 2026"
 tools:
-  - "SolidWorks Simulation (nonlinear, hyperelastic)"
-  - "Python"
+  - "SolidWorks (CAD & FEA)"
   - "Silicone molding"
   - "FDM / resin printing"
-status: "Ongoing: 50 grip-and-slip trials recorded; slip-prediction development in progress"
+  - "Python"
 heroImage: "p2/fea_crown.png"
-heroAlt: "Nonlinear FEA displacement contour of the selected crown-profile silicone bump under a shear load."
+heroAlt: "FEA displacement plot of the selected crown-profile silicone bump under a sideways load."
 cardImage: "p2/profiles_pair.jpg"
 cardAlt: "Two cast silicone bump arrays side by side, each with a different top profile."
 cardPosition: "50% 62%"
 order: 2
-tags: ["Research", "FEA", "Design study", "Fabrication"]
+tags: ["Research", "FEA", "Fabrication"]
 featured: true
 ---
 
-## The problem
+## Overview
 
-On a quadrant tactile sensor, the raised silicone bump is a **passive mechanical signal
-conditioner**: it maps an applied force vector to a pressure field that a Velostat film samples
-at four quadrants. Shear shows up as the *difference* across the footprint. The published
-baseline picked its bump by eye-judging von Mises stress under a single 1&nbsp;N load — no
-shape family, no aspect-ratio sweep, and no link to the pressure the film actually reads.
+The lab's tactile skin uses a pressure-sensitive film (Velostat) split into four zones under
+each small silicone bump. Pressing straight down loads all four zones evenly. Pushing sideways
+loads one side more than the other, and that imbalance is how the skin senses shear, which a
+gripper needs to catch an object before it slips. The bump turns force into a signal the film
+can read, so its shape decides how well the whole skin works.
 
-## The study, in three stages
+I led the mechanical design of the skin: I designed the bump, cast it, integrated it with the
+sensing hardware, and tested it on robotic grippers.
 
-1. **Reproduce and sweep.** Rebuild the baseline bump in nonlinear contact FEA (hyperelastic
-   silicone, bonded base) and sweep its height.
-2. **Compare profiles.** Five top-face shapes — flat punch, cylinder, crown, tapered crown,
-   dome — pressed by one shared rigid indenter, with contact area left as an output.
-3. **Re-sweep the winner's height.**
+## Problems I solved
 
-The output variable is contact pressure mapped through the measured Velostat R(p) curve — not
-stress, which was the baseline's mistake.
+**The original bump was chosen by eye.** The earlier design came from looking at stress in a
+single simulation. Stress isn't what the film actually reads. I set up nonlinear FEA in
+SolidWorks with a rubber-like silicone model and judged each design by the contact pressure
+on the film, which is what the sensor measures.
 
-<Figure src="p2/crown_drawing.png" panel alt="Dimensioned SolidWorks drawing of the crown bump: circular base, tapered flank, crowned top on a thin collar." caption="The selected geometry: a ⌀6.11 mm circular base, tapered flank, and crowned top on a 0.5 mm collar slab." />
-
-## What the FEA showed
+**Finding a better shape without guessing.** I simulated about 30 designs: five top
+shapes (flat, cylinder, crown, tapered crown, dome) at a range of heights. Tall, soft bumps
+give the strongest shear signal but squash a lot, which makes the skin mushy and less
+repeatable. The **crown** gave nearly the full signal while deflecting much less.
 
 <FigureRow panel min="128px" items={[
-  { src: "p2/fea_baseline.png", alt: "FEA displacement contour, baseline bump.", label: "Baseline" },
-  { src: "p2/fea_cylinder.png", alt: "FEA displacement contour, cylinder bump.", label: "Cylinder" },
-  { src: "p2/fea_crown.png", alt: "FEA displacement contour, crown bump.", label: "Crown" },
-  { src: "p2/fea_taperedcrown.png", alt: "FEA displacement contour, tapered crown bump.", label: "Tapered crown" },
-  { src: "p2/fea_domed.png", alt: "FEA displacement contour, domed bump.", label: "Dome" },
-]} caption="Displacement under shear, drawn on one common scale. Dome and tapered crown deflect the most; the crown gets almost the same shear response for far less squash." />
+  { src: "p2/fea_baseline.png", alt: "FEA displacement plot, baseline bump.", label: "Baseline" },
+  { src: "p2/fea_cylinder.png", alt: "FEA displacement plot, cylinder bump.", label: "Cylinder" },
+  { src: "p2/fea_crown.png", alt: "FEA displacement plot, crown bump.", label: "Crown" },
+  { src: "p2/fea_taperedcrown.png", alt: "FEA displacement plot, tapered crown bump.", label: "Tapered crown" },
+  { src: "p2/fea_domed.png", alt: "FEA displacement plot, domed bump.", label: "Dome" },
+]} caption="How much each shape deflects under the same sideways push, on one color scale. The crown holds its shape best for the signal it gives." />
 
-The **crown** captures 98% of the best available shear signal while deflecting only 68% as much
-as the dome. But a shape ranking is only meaningful if it isn't just a stiffness ranking in
-disguise — so the study has a built-in control:
+**Making sure the result was real.** A shape could win just by being softer. To check, I
+also tracked the straight-down signal, which barely changed between shapes while the shear
+signal changed by about a third. That showed the gain came from the shape itself, not from the
+bump being softer.
 
-<Figure src="p2/chart_profile_control.png" panel wide alt="Two bar charts: the shear channel varies about a third across the four profiles while the normal channel varies only a few percent." caption="The control that makes the result trustworthy: top-face profile moves the shear channel by about a third across arms, while the normal channel barely moves. The ranking is a profile effect, not a compliance artifact." />
+**Picking a height.** Making the bump taller always added signal, but it added
+deflection faster. There's no sweet spot, so the right height is the shortest bump that
+still gives enough signal.
 
-Re-sweeping the crown's height then showed there's **no interior optimum** to find:
+## Building it
 
-<Figure src="p2/chart_height_scaling.png" panel wide alt="Log-log plot: shear gain scales as h^0.63 while deflection scales as h^1.14, so gain per unit deflection falls monotonically with height." caption="Shear signal grows as ~h^0.63 while deflection grows as ~h^1.14, so signal-per-deflection falls monotonically. Height isn't an optimization — it's a constraint problem, and the answer is the shortest bump that clears the required signal." />
-
-<SpecTable
-  caption="Top-profile comparison under the shared indenter (shear channel). Baseline row omitted — its shear result is under review."
-  columns={["Profile", "Shear signal, mean |Q| (mN)", "Max deflection (mm)", "Signal ÷ deflection"]}
-  rows={[
-    ["Cylinder", "51.5", "0.19", "0.27"],
-    ["Crown — selected", "67.2", "0.27", "0.25"],
-    ["Tapered crown", "68.6", "0.38", "0.18"],
-    ["Dome", "68.5", "0.40", "0.17"],
-  ]}
-/>
-
-## Fabricating it
-
-The bump sheets are cast in silicone from 3D-printed molds — several profiles at once, so the
-FEA ranking could be checked on the bench — then integrated onto the Velostat and flex-PCB
-stack.
+I designed the molds in SolidWorks and 3D-printed them so several shapes could be cast side by
+side and compared on the bench. Then I scaled up to long sheets of bumps for large-area skin
+and bonded them onto the film and flexible circuit board.
 
 <FigureRow items={[
-  { src: "p2/profiles_pair.jpg", alt: "Two cast silicone bump arrays side by side showing different top profiles.", label: "Cast profiles, side by side" },
-  { src: "p2/strips.jpg", alt: "Long demolded silicone strips covered in dense bump arrays.", label: "Large-area skin" },
-  { src: "p2/assembled_fpc.jpg", alt: "A bump strip bonded to a black backing with a flex-PCB tail.", label: "Integrated on the flex PCB" },
-]} caption="From printed mold to a demolded large-area sheet to an assembled sensor." />
+  { src: "p2/profiles_pair.jpg", alt: "Two cast silicone bump arrays side by side showing different top profiles.", label: "Different shapes, side by side" },
+  { src: "p2/strips.jpg", alt: "Long demolded silicone strips covered in dense bump arrays.", label: "Large-area sheets" },
+  { src: "p2/assembled_fpc.jpg", alt: "A bump strip bonded to a black backing with a flex-PCB tail.", label: "Mounted on the circuit board" },
+]} caption="From printed mold to cast sheet to assembled sensor." />
 
-## Where it stands
+## Results
 
-- **2.4&nbsp;mm is the bottom of the tested height ladder** — the best of six, not proven
-  sufficient. The ladder needs extending downward until the signal actually fails the spec.
-- Bump volume changes with taper — a known confound on that axis. It's measured, not
-  eliminated, using the flat normal channel as the control.
-- **Slip prediction:** I ran 50 grip-and-slip trials with sensor-equipped robotic grippers,
-  recording synchronized tactile and vision data. That dataset now supports slip-prediction
-  development.
+- The crown bump cut peak deflection by **32%** while keeping **98%** of the best shear signal.
+- I ran **50 grip-and-slip trials** with sensor-equipped robotic grippers, recording tactile
+  and camera data in sync to support slip-prediction work.
+- **Next step:** the shortest height I tested still worked, so the next round should test
+  shorter bumps until the signal drops off.
