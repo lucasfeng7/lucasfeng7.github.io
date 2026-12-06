@@ -5,7 +5,7 @@ export const site = {
   heroBio:
     "I'm a mechanical engineering student at Johns Hopkins. I build hardware for robotic hands: actuators, force and tactile sensors, and the calibration that makes their data trustworthy.",
   about: [
-    "I'm a mechanical engineering student at Johns Hopkins University. I research dexterous robotic hands in the SciPhy Laboratory, where I'm helping develop the ODD hand, and force and tactile sensing in the Neuroengineering & Biomedical Instrumentation Laboratory.",
+    "I'm a mechanical engineering student at Johns Hopkins University. In the SciPhy Laboratory I lead hardware development for a human-scale, open-source robotic hand with quasi-direct-drive actuation, backdrivability, and force/torque sensing. Before that, I built force and tactile sensors in the Neuroengineering and Biomedical Instrumentation Laboratory and presented my force sensor at an IEEE/RSJ IROS 2026 workshop.",
     'I build instrumented hardware end to end: CAD, nonlinear FEA, fabrication, test rigs, calibration, and the data analysis that proves it works.',
   ],
   education: {
@@ -14,15 +14,13 @@ export const site = {
     gpa: 'GPA 3.88 / 4.0',
   },
   experience: [
-    { role: 'Mechanical Engineering Researcher, Dexterous Robotic Hands', org: 'Johns Hopkins SciPhy Laboratory', dates: 'Sep 2026 – present' },
-    { role: 'Mechanical Engineering Researcher, Force and Tactile Sensing', org: 'Johns Hopkins Neuroengineering and Biomedical Instrumentation Laboratory', dates: 'May 2026 – present' },
-    { role: 'Drivetrain Engineer', org: 'Johns Hopkins Baja SAE', dates: 'Sep 2025 – present' },
-    { role: 'Associate', org: 'A-Level Capital', dates: 'Feb 2026 – present' },
+    { role: 'Mechanical Engineering Researcher', org: 'Johns Hopkins SciPhy Laboratory', dates: 'Sep 2026 – present' },
+    { role: 'Engineering Research Intern', org: 'Johns Hopkins Neuroengineering and Biomedical Instrumentation Laboratory', dates: 'May 2026 – Aug 2026' },
   ],
   skills: [
-    { group: 'Design & simulation', items: ['SolidWorks (CAD & FEA)', 'Onshape', 'KiCad'] },
-    { group: 'Languages', items: ['Python', 'C++'] },
-    { group: 'Manufacturing', items: ['CNC lathe and mill', 'FDM and resin 3D printing', 'Laser cutting'] },
+    { group: 'Design & analysis', items: ['SolidWorks (CAD & FEA)', 'Onshape', 'MuJoCo', 'GD&T', 'Tolerance stack-up analysis'] },
+    { group: 'Fabrication & testing', items: ['CNC milling and turning', 'FDM and resin 3D printing', 'Silicone molding', 'Laser cutting', 'Sheet metal fabrication', 'Sand casting', 'Dynamometer testing', 'Sensor calibration and data acquisition'] },
+    { group: 'Programming & electronics', items: ['Python', 'Embedded C++', 'Arduino / Teensy', 'I²C', 'UR5e robot control'] },
   ],
   tagline:
     'Mechanical engineering student who builds instrumented hardware end to end: CAD, nonlinear FEA, fabrication, test rigs, calibration, and the data analysis that proves it works.',
