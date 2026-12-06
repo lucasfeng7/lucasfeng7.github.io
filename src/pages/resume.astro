@@ -3,19 +3,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../lib/site';
 ---
 
-<BaseLayout title="Résumé" description="Lucas Feng's résumé.">
+<BaseLayout title="Resume" description="Lucas Feng's resume.">
   <section class="section">
     <div class="wrap head">
-      <h1>Résumé</h1>
+      <h1>Resume</h1>
       <p class="lead">{site.tagline}</p>
       <a class="btn" href={site.resumePath} download>Download PDF</a>
     </div>
 
     <div class="wrap">
-      <iframe src={`${site.resumePath}#view=FitH`} title="Résumé PDF" class="viewer"></iframe>
+      <iframe src={`${site.resumePath}#view=FitH`} title="Resume PDF" class="viewer"></iframe>
       <p class="fallback">
         Not showing?
-        <a href={site.resumePath} download>Download the résumé (PDF)</a>.
+        <a href={site.resumePath} download>Download the resume (PDF)</a>.
       </p>
     </div>
   </section>
